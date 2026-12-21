@@ -1,0 +1,32 @@
+site_name: [Название продукта] — Документация
+site_description: Проектная документация команды [Название]
+repo_url: [URL репозитория]
+docs_dir: docs
+
+nav:
+  - Главная: index.md
+  - Бизнес и требования:
+      - Паспорт проекта: business/vision.md
+      - ТЗ: business/srs.md
+      - User Stories: business/user-stories.md
+  - Техническая документация:
+      - Архитектура: technical/architecture.md
+      - API: technical/api.md
+      - Развёртывание: technical/deployment.md
+  - Процессы:
+      - GitFlow: process/gitflow.md
+      - DoR и DoD: process/dor-dod.md
+      - Код-ревью: process/review-rules.md
+  - Пользователям:
+      - Руководство: user/user-guide.md
+      - FAQ: user/faq.md
+
+theme:
+  name: material
+  language: ru
+
+markdown_extensions:
+  - tables
+  - admonition
+  - toc:
+      permalink: true

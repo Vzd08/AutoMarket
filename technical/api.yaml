@@ -1,0 +1,59 @@
+openapi: 3.0.0
+info:
+  title: [Название API]
+  version: 1.0.0
+  description: [Краткое описание API]
+
+servers:
+  - url: https://api.example.com/v1
+    description: Production
+
+paths:
+  /[resource]:
+    get:
+      summary: [Что делает метод]
+      parameters:
+        - name: [param]
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/[Model]'
+        '400':
+          description: Некорректный запрос
+        '500':
+          description: Внутренняя ошибка
+
+    post:
+      summary: [Что делает метод]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/[Model]'
+      responses:
+        '201':
+          description: Создано
+        '400':
+          description: Ошибка валидации
+
+components:
+  schemas:
+    [Model]:
+      type: object
+      properties:
+        id:
+          type: string
+        [field]:
+          type: string
+      required:
+        - [field]
