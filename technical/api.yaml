@@ -1,19 +1,19 @@
 openapi: 3.0.0
 info:
-  title: [Название API]
+  title: AutoMarket Used API
   version: 1.0.0
-  description: [Краткое описание API]
+  description: REST API платформы продажи подержанных автомобилей
 
 servers:
-  - url: https://api.example.com/v1
+  - url: https://api.automarket-used.example/v1
     description: Production
 
 paths:
-  /[resource]:
+  /cars:
     get:
-      summary: [Что делает метод]
+      summary: Поиск и фильтрация автомобилей в каталоге
       parameters:
-        - name: [param]
+        - name: brand
           in: query
           required: false
           schema:
@@ -26,20 +26,20 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/[Model]'
+                  $ref: '#/components/schemas/Car'
         '400':
           description: Некорректный запрос
         '500':
           description: Внутренняя ошибка
 
     post:
-      summary: [Что делает метод]
+      summary: Создание нового объявления о продаже автомобиля
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/[Model]'
+              $ref: '#/components/schemas/Car'
       responses:
         '201':
           description: Создано
@@ -48,12 +48,28 @@ paths:
 
 components:
   schemas:
-    [Model]:
+    Car:
       type: object
       properties:
         id:
           type: string
-        [field]:
+        vin:
+          type: string
+        brand:
+          type: string
+        model:
+          type: string
+        year:
+          type: integer
+        price:
+          type: number
+        mileage:
+          type: integer
+        status:
           type: string
       required:
-        - [field]
+        - vin
+        - brand
+        - model
+        - year
+        - price
